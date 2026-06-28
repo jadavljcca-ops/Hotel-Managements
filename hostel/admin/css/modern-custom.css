@@ -1,0 +1,326 @@
+/* modern-custom.css - Modern UI Enhancements & Glassmorphic Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0b0f19;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.7);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --accent-color: #3b82f6;
+  --accent-hover: #2563eb;
+  --success-color: #10b981;
+  --info-color: #3b82f6;
+  --glass-blur: blur(12px);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --transition-speed: 0.3s;
+}
+
+/* Global Font & Resets */
+body, h1, h2, h3, h4, h5, h6, p, a, input, select, textarea, button, label, span {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+body {
+  background: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 40%), 
+              radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%), 
+              #0b0f19 !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh;
+}
+
+/* Sidebar Styling Overrides */
+.ts-sidebar {
+  background: rgba(17, 24, 39, 0.85) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border-right: 1px solid var(--border-color) !important;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3) !important;
+  transition: all var(--transition-speed) ease;
+}
+
+.ts-sidebar-menu li a {
+  color: var(--text-secondary) !important;
+  border-left: 3px solid transparent !important;
+  padding: 15px 20px !important;
+  transition: all var(--transition-speed) ease !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+
+.ts-sidebar-menu li a:hover, 
+.ts-sidebar-menu li.open > a, 
+.ts-sidebar-menu li.active > a {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #fff !important;
+  border-left-color: var(--accent-color) !important;
+  padding-left: 25px !important;
+}
+
+.ts-sidebar-menu li.ts-label {
+  color: rgba(255, 255, 255, 0.4) !important;
+  font-size: 11px !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+  padding: 20px 20px 10px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Header Styling Overrides */
+.brand {
+  background: rgba(17, 24, 39, 0.9) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+  padding: 10px 20px !important;
+}
+
+.brand .logo {
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  background: linear-gradient(135deg, #fff, #93c5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ts-profile-nav > li > a {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border-radius: 8px;
+  transition: background var(--transition-speed) ease;
+}
+
+.ts-profile-nav > li > a:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Panel / Card / Well Styling */
+.well, .panel, .panel-default {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--card-shadow) !important;
+  padding: 25px !important;
+  margin-bottom: 30px !important;
+}
+
+.panel-heading, .panel-heading-s {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  color: #fff !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  padding: 0 0 15px 0 !important;
+  margin-bottom: 20px !important;
+}
+
+/* Page Titles */
+.page-title {
+  color: #fff !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px !important;
+  margin-bottom: 30px !important;
+  position: relative;
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 50px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+  border-radius: 2px;
+}
+
+/* Form Styling */
+.form-control, select.form-control {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  height: auto !important;
+  box-shadow: none !important;
+  transition: all var(--transition-speed) ease !important;
+}
+
+.form-control:focus {
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.form-horizontal .control-label {
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+/* Custom Buttons */
+.btn-primary, .btn-success, input[type="submit"].btn-primary, .btn-brand {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover)) !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  padding: 12px 24px !important;
+  border-radius: 10px !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+  transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer;
+}
+
+.btn-primary:hover, .btn-success:hover, input[type="submit"].btn-primary:hover, .btn-brand:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35) !important;
+  background: linear-gradient(135deg, var(--accent-hover), #1d4ed8) !important;
+}
+
+.btn-default, button[type="reset"] {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  padding: 12px 24px !important;
+  border-radius: 10px !important;
+  transition: all var(--transition-speed) ease !important;
+}
+
+.btn-default:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+/* Stat Panels */
+.stat-panel {
+  padding: 20px !important;
+}
+
+.stat-panel-number {
+  font-size: 2.2rem !important;
+  font-weight: 800 !important;
+  margin-bottom: 5px !important;
+}
+
+.stat-panel-title {
+  font-size: 13px !important;
+  letter-spacing: 1px !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.panel-footer {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-top: 1px solid var(--border-color) !important;
+  padding: 12px 20px !important;
+  border-bottom-left-radius: 16px !important;
+  border-bottom-right-radius: 16px !important;
+  color: var(--accent-color) !important;
+  font-weight: 600 !important;
+  transition: all var(--transition-speed) ease !important;
+}
+
+.panel-footer:hover {
+  background: rgba(59, 130, 246, 0.08) !important;
+  color: #fff !important;
+}
+
+/* Gujarat University Portal Embed Styling */
+.portal-card {
+  margin-top: 20px !important;
+  padding: 20px !important;
+}
+
+.portal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slider-container label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 0 !important;
+}
+
+.slider-container span {
+  font-weight: 700;
+  color: var(--accent-color);
+  min-width: 45px;
+}
+
+.opacity-slider {
+  -webkit-appearance: none;
+  width: 150px;
+  height: 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  transition: background .3s;
+}
+
+.opacity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  transition: transform 0.1s ease;
+}
+
+.opacity-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.result-portal-frame {
+  width: 100%;
+  height: 650px;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px;
+  background: #ffffff; /* Solves visual issue of seeing background text through the iframe text */
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Utilities */
+.text-light {
+  color: var(--text-primary) !important;
+}
+
+.text-light a {
+  color: var(--accent-color) !important;
+  transition: color var(--transition-speed) ease;
+}
+
+.text-light a:hover {
+  color: #fff !important;
+  text-decoration: underline !important;
+}
+
+/* Background image override for login page if any */
+.bk-img {
+  background-image: none !important; /* Overriding heavy old image background with clean mesh gradient */
+}
